@@ -1,0 +1,34 @@
+name: Desktop installers
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: win
+          - runner: ubuntu-22.04
+            target: linux
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - run: npm ci
+      - run: npm run dist:desktop -- --${{ matrix.target }} --x64
+      - name: Attach installers to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          for file in release/packages/*.{exe,deb,rpm}; do
+            if [[ -f "$file" ]]; then gh release upload "v$version" "$file" --clobber; fi
+          done

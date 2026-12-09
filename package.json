@@ -1,0 +1,59 @@
+{
+  "name": "playbanana",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5183 --strictPort",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "package": "npm run build && electron-packager . PlayBanana --out=release --overwrite --ignore=\"^/(release|public|src|.github|node_modules)($|/)\"",
+    "dist:desktop": "npm run build && electron-builder --publish never"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0",
+    "vite": "^6.0.0"
+  },
+  "productName": "PlayBanana",
+  "main": "electron/main.cjs",
+  "description": "A desktop 3D scene editor with AI image rendering",
+  "author": "bennix <bennix@users.noreply.github.com>",
+  "homepage": "https://bennix.github.io/playBanana/",
+  "repository": "github:bennix/playBanana",
+  "license": "MIT",
+  "build": {
+    "appId": "com.bennix.playbanana",
+    "directories": {
+      "output": "release/packages"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "artifactName": "PlayBanana-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "target": "dmg",
+      "hardenedRuntime": true,
+      "notarize": false,
+      "identity": "ZHIPING XU (5N66S29EK2)"
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm"
+      ],
+      "category": "Graphics",
+      "executableName": "playbanana"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
