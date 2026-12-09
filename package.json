@@ -1,13 +1,13 @@
 {
   "name": "playbanana",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5183 --strictPort",
     "build": "vite build",
     "start": "npm run build && electron .",
-    "package": "npm run build && electron-packager . PlayBanana --out=release --overwrite --ignore=\"^/(release|public|src|.github|node_modules)($|/)\"",
+    "package": "npm run build && electron-packager . PlayBanana --icon=build/icon --out=release --overwrite --ignore=\"^/(release|public|src|build|docs|.github|node_modules)($|/)\"",
     "dist:desktop": "npm run build && electron-builder --publish never"
   },
   "dependencies": {
